@@ -1,5 +1,5 @@
 import { db } from "@/app/firebaseConfig";
-import { HistoryItem } from "@/app/types";
+import { HistoryItem, Severity } from "@/app/types";
 import { addDoc, collection } from "firebase/firestore";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -45,6 +45,24 @@ export async function POST(req: NextRequest) {
 async function addLookupEntry(data: HistoryItem) {
   const docRef = await addDoc(collection(db, "history"), {
     ...data,
+    score: getScore(data.description)
   });
   console.log("Lookup entry added to db with ID: ", docRef.id);
+}
+
+function getScore(description: Severity) {
+  switch (description) {
+    case "very low":
+        return 10;
+    case "low":
+        return 25;
+    case "moderate":
+        return 50;
+    case "high":
+        return 75;
+    case "very high":
+        return 100;
+    default:
+        break;
+  }
 }

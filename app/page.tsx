@@ -19,10 +19,24 @@ export default function Home() {
   loadHistory();
 }, []);
 
+  // const getCarbonIndex = async () => {
+  //   const res = await fetch("/api/lookup");
+  //   console.log(res);
+  // };
+
   const getCarbonIndex = async () => {
-    const res = await fetch("/api/lookup");
-    console.log(res);
-  };
+  const res = await fetch("/api/lookup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ date }),
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch carbon index");
+  }
+
+  return res.json();
+};
 
   const getHistory = async (): Promise<HistoryItem[]> => {
     const res = await fetch("/api/history");
